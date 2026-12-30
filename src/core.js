@@ -149,7 +149,11 @@
     const app = document.querySelector('ytd-app');
     if (!app || !endpoint) { location.assign(url); return; }
     // Only fall back if YouTube never reacted. Once it has, the user may already be elsewhere.
-    const fallback = setTimeout(() => location.assign(url), 3000);
+    // It also ignores a second request for the page it's already on, such as a double-click.
+    const fallback = setTimeout(() => {
+      const to = new URL(url, location.href);
+      if (location.pathname + location.search !== to.pathname + to.search) location.assign(url);
+    }, 3000);
     const stop = () => clearTimeout(fallback);
     document.addEventListener('yt-navigate-start', stop, { once: true });
     window.addEventListener('popstate', stop, { once: true });

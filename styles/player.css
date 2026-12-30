@@ -127,3 +127,8 @@ html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-time-wra
 html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chapter-container { height: 40px !important; padding: 0 !important; line-height: 40px !important; }
 html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player :is(.ytp-chapter-container, .ytp-chapter-title)::before, html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player :is(.ytp-chapter-container, .ytp-chapter-title)::after { display: none !important; }
 html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-gradient-bottom { display: block !important; height: 98px !important; padding: 0 !important; background: linear-gradient(transparent, rgba(0, 0, 0, .6)) !important; }
+
+/* YouTube lays its title, like/share buttons and channel watermark over the picture, and so over our end screen */
+#movie_player:has(> .rw-end) > :is(.ytp-overlays-container, .ytp-chrome-top, .ytp-iv-video-content) { display: none !important; }
+/* These bars lie over the picture too, so the last row stops above them */
+html:is([data-rw-player="overlay"], [data-rw-player="native"]) .rw-end { padding-bottom: 64px; }

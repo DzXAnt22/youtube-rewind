@@ -139,6 +139,9 @@
     player()?.append(end);
   };
 
+  // Once a video has been picked, the countdown mustn't send the user somewhere else.
+  for (const type of ['yt-navigate', 'yt-navigate-start']) document.addEventListener(type, () => clearInterval(endTimer), true);
+
   const isMainVideo = (e) => shown && e.target.tagName === 'VIDEO' && player()?.contains(e.target) && !player().classList.contains('ad-showing');
   document.addEventListener('ended', (e) => { if (isMainVideo(e)) showEnd(); }, true);
   for (const type of ['play', 'seeking']) document.addEventListener(type, (e) => { if (isMainVideo(e)) clearEnd(); }, true);

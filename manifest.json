@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Rewind",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Pick a year on any YouTube channel and browse it like it's that year: only that year's uploads, in that year's YouTube design.",
   "minimum_chrome_version": "111",
   "icons": {

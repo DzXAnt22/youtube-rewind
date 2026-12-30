@@ -60,6 +60,8 @@ html[data-rw-page] ytd-miniplayer { display: none !important; }
 
 /* Modern layouts keep YouTube's fixed header and sidebar. */
 html[data-rw-page]:not([data-rw-retro]) :is(#rw-channel, #rw-top) { margin-top: var(--ytd-masthead-height, 56px); }
+/* YouTube only scrolls past this in fullscreen, and moving to another video scrolls back up. */
+ytd-app[fullscreen] #rw-top { display: none !important; }
 html[data-rw-page="watch"]:not([data-rw-retro]) ytd-page-manager#page-manager { margin-top: 0 !important; }
 html[data-rw-page="channel"]:not([data-rw-retro]) ytd-app[mini-guide-visible] #rw-channel { margin-left: var(--ytd-mini-guide-width, 72px); }
 html[data-rw-page="channel"]:not([data-rw-retro]) ytd-app[guide-persistent-and-visible] #rw-channel { margin-left: var(--ytd-persistent-guide-width, 240px); }
