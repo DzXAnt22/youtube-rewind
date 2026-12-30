@@ -95,10 +95,10 @@ A rewind lasts for that tab, and only affects that channel and its videos from t
 
 | Years | Logo |
 | --- | --- |
-| 2005–2010 | <img src="logos/2005.svg" alt="2005 logo" height="34"> |
-| 2011–2012 | <img src="logos/2011.svg" alt="2011 logo" height="34"> |
-| 2013–2014 | <img src="logos/2013.svg" alt="2013 logo" height="34"> |
-| 2015–2016 | <img src="logos/2015.svg" alt="2015 logo" height="34"> |
+| 2005–2010 | <img src="docs/logos/2005.svg" alt="2005 logo" height="44"> |
+| 2011–2012 | <img src="docs/logos/2011.svg" alt="2011 logo" height="44"> |
+| 2013–2014 | <img src="docs/logos/2013.svg" alt="2013 logo" height="44"> |
+| 2015–2016 | <img src="docs/logos/2015.svg" alt="2015 logo" height="44"> |
 | 2017–2023 | <picture><source media="(prefers-color-scheme: dark)" srcset="logos/2017-dark.svg"><img src="logos/2017.svg" alt="2017 logo" height="22"></picture> |
 | 2024 on | <picture><source media="(prefers-color-scheme: dark)" srcset="logos/2024-dark.svg"><img src="logos/2024.svg" alt="2024 logo" height="22"></picture> |
 
@@ -110,12 +110,8 @@ YouTube loads long lists one page at a time, and each request carries a token sa
 
 ```mermaid
 flowchart LR
-    A[Pick a year] --> B[Jump around the<br>channel's uploads]
-    B --> C[Binary search for the<br>first and last video]
-    C --> D[Channel page in<br>that year's design]
-    D --> E[Open a video]
-    E --> F[Jump to the comments<br>from 31 December]
-    F --> G[Read back to<br>1 January]
+    A[Pick a year] --> B[Jump around the<br>channel's uploads] --> C[Binary search for the<br>first and last video] --> D[Channel page in<br>that year's design]
+    E[Open a video] --> F[Jump to comments<br>from 31 December] --> G[Read back to<br>1 January]
 ```
 
 - **Videos:** a channel's uploads are a playlist sorted by date. Jumping to any position makes it quick to search for the year's edges by exact publish date.
