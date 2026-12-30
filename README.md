@@ -155,6 +155,10 @@ There is no build step. The files in this repository are the extension.
 - Colour and layout references: [Dekevlarize](https://github.com/aubymori/Dekevlarize) and [2010-YouTube-CSS](https://github.com/PixelPaw-Coding/2010-YouTube-CSS). No code was copied from either.
 - Screenshots show the official [Blender](https://www.youtube.com/@BlenderOfficial) channel, including the open movies *Big Buck Bunny* and *Tears of Steel* (CC BY, © Blender Foundation).
 
+## 📄 License
+
+The code is under the [MIT License](LICENSE). That doesn't cover YouTube's logos or the content shown in the screenshots, which belong to their owners.
+
 <div align="center">
 <br>
 <sub>An unofficial fan project, not affiliated with or endorsed by YouTube or Google.<br>YouTube and its logos are trademarks of Google LLC.</sub>
