@@ -80,9 +80,14 @@ html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"]
 html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-subtitles-button::after { background: #c00 !important; }
 
 /* Flash era: play, progress, time and volume in a single row. Uses the slider built in watch.js. */
-html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-bottom::after, html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-progress-bar-container { display: none !important; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-bottom::after { display: none !important; }
+/* YouTube's bar is only made invisible, because SponsorBlock ignores one that
+   isn't laid out or has something on top of it. The buttons below leave it 2px. */
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-progress-bar-container { opacity: 0 !important; overflow: hidden !important; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player :is(.ytp-progress-bar-container, .ytp-progress-bar) { height: 1px !important; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player :is(.ytp-progress-bar-container, .ytp-progress-bar-container *) { pointer-events: none !important; }
 html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-bottom::before { border-top: 1px solid #b5b5b5; }
-html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-controls { height: 31px !important; align-items: center; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-controls { height: 30px !important; align-items: center; }
 html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-button.ytp-play-button { width: 36px !important; border-right: 1px solid #b5b5b5 !important; }
 html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-play-button svg { margin-left: 8px !important; }
 html[data-rw-player="flash"][data-rw-page="watch"] #movie_player :is(.ytp-next-button, .ytp-size-button) { display: none !important; }
@@ -94,6 +99,7 @@ html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-volume-are
 .rw-seek i { width: 0; background: #e3a7a7; }
 .rw-seek i + i { background: #c00; }
 .rw-seek b { position: absolute; top: 4px; width: 9px; height: 18px; margin-left: -4px; box-sizing: border-box; border: 1px solid #777; border-radius: 2px; background: linear-gradient(#fff, #bbb); }
+.rw-segments { position: absolute; top: 10px; left: 1px; right: 1px; height: 6px; overflow: hidden; pointer-events: none; }
 .ad-showing .rw-seek { visibility: hidden; }
 
 /* Dark bar */
@@ -118,4 +124,6 @@ html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chrome-c
 html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-volume-area { height: 40px !important; margin: 0 !important; }
 html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-time-display { height: 40px !important; padding: 0 5px !important; line-height: 40px !important; }
 html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-time-wrapper { padding: 0 !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chapter-container { height: 40px !important; padding: 0 !important; line-height: 40px !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player :is(.ytp-chapter-container, .ytp-chapter-title)::before, html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player :is(.ytp-chapter-container, .ytp-chapter-title)::after { display: none !important; }
 html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-gradient-bottom { display: block !important; height: 98px !important; padding: 0 !important; background: linear-gradient(transparent, rgba(0, 0, 0, .6)) !important; }

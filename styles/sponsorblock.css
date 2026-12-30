@@ -1,0 +1,39 @@
+/* Makes room for SponsorBlock, if it's installed. It adds buttons to the control bar, coloured
+   segments to the progress bar, a panel to the sidebar and a label to the title. */
+
+/* Its idle buttons shrink to nothing, which our fixed button widths would undo. */
+html[data-rw-page="watch"]:not([data-rw-player="native"]) #movie_player .ytp-chrome-controls .ytp-button.autoHiding.sbhidden { width: 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+html[data-rw-page="watch"]:not([data-rw-player="native"]) #movie_player .ytp-chrome-controls .playerButtonImage { width: auto; height: 60% !important; margin: auto !important; }
+
+/* Jump to highlight */
+html[data-rw-page="watch"]:not([data-rw-player="native"]) #movie_player .skipButtonControlBarContainer { flex: none; order: 4; margin: 0 !important; white-space: nowrap; }
+html[data-rw-page="watch"]:not([data-rw-player="native"]) #movie_player #sbSkipIconControlBarImage { object-fit: contain; box-sizing: border-box; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .skipButtonControlBarContainer { height: 40px !important; order: 0; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chrome-controls #sbSkipIconControlBarImage.ytp-button { padding: 8px 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .skipButtonControlBarContainer { height: 26px !important; font: 11px/26px Arial, sans-serif; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls #sbSkipIconControlBarImage.ytp-button { padding: 5px 0 !important; }
+
+/* While segments are being made its buttons need the room, so long chapter names give way. */
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-left-controls { min-width: 0; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-left-controls > :not(.ytp-chapter-container) { flex-shrink: 0; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chapter-container { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+
+/* Segments fill the 6px line exactly */
+html:is([data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-progress-bar #previewbar { height: 6px; transform: none !important; }
+.rw-segments .previewbar { height: 100%; transform: none !important; }
+
+/* White icons need darkening on the silver bars */
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls :is(.playerButtonImage, #sbSkipIconControlBarImage) { filter: brightness(0) opacity(.67); }
+html[data-rw-player="dark"][data-rw-page="watch"] #movie_player .ytp-chrome-controls :is(.playerButtonImage, #sbSkipIconControlBarImage) { opacity: .8; }
+
+/* The panel is 374px wide and the older sidebars are narrower */
+html[data-rw-retro][data-rw-page="watch"] #sponsorBlockPopupContainer { margin-bottom: 12px; }
+html[data-rw-retro][data-rw-page="watch"] #sponsorBlockPopupContainer iframe { display: block; zoom: calc(300 / 374); border: 0; }
+html[data-rw-era="2013"][data-rw-page="watch"] #sponsorBlockPopupContainer iframe { zoom: calc(353 / 374); }
+
+/* Whole-video label, beside our own title */
+.rw-watch-title #categoryPillParent { display: inline-block; height: auto; margin: 0; vertical-align: middle; font: bold 12px/20px Arial, sans-serif; }
+.rw-watch-title #categoryPill { display: block; }
+.rw-watch-title .sponsorBlockCategoryPill { height: 20px; margin-right: 8px; border-radius: 3px; font-size: 12px; line-height: 20px; }
+.rw-watch-title .sponsorBlockCategoryPillTitleSection { height: 20px; }
+.rw-watch-title #categoryPill .sponsorSkipLogo { height: 14px; margin: 0 4px 0 0; }

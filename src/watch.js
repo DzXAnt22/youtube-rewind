@@ -144,7 +144,12 @@
   for (const type of ['play', 'seeking']) document.addEventListener(type, (e) => { if (isMainVideo(e)) clearEnd(); }, true);
 
   // YouTube's own autoplay would jump to a present-day video, so its countdown is cancelled.
-  const stopNativeAutoplay = () => document.querySelector('.ytp-autonav-endscreen-upnext-cancel-button')?.click();
+  // The click also closes any open player menu, so it's only made while there's a countdown to
+  // cancel. It's hidden by our CSS, but YouTube still marks it as shown or not.
+  const stopNativeAutoplay = () => {
+    const countdown = player()?.querySelector('.ytp-autonav-endscreen-countdown-overlay');
+    if (countdown && countdown.style.display !== 'none') countdown.querySelector('.ytp-autonav-endscreen-upnext-cancel-button')?.click();
+  };
 
   document.addEventListener('click', (e) => {
     if (shown && e.target.closest?.('.ytp-next-button')) {
@@ -168,11 +173,20 @@
     const loaded = h('i');
     const played = h('i');
     const handle = h('b');
-    const seek = h('div.rw-seek', { role: 'slider', 'aria-label': 'Seek', 'aria-valuemin': 0 }, loaded, played, handle);
+    const marks = h('div.rw-segments');
+    let drawn = '';
+    const seek = h('div.rw-seek', { role: 'slider', 'aria-label': 'Seek', 'aria-valuemin': 0 }, loaded, played, marks, handle);
     let dragging = false;
     const draw = (at) => { played.style.width = handle.style.left = `${at * 100}%`; };
     seek.refresh = () => {
       const p = player();
+      // SponsorBlock colours YouTube's own bar, which this skin hides, so show a copy here.
+      const segments = p?.querySelector('#previewbar');
+      const now = segments?.innerHTML || '';
+      if (now !== drawn) {
+        drawn = now;
+        marks.replaceChildren(...[...segments?.children || []].map((e) => e.cloneNode(true)));
+      }
       const length = p?.getDuration?.() || 0;
       if (!length) return;
       loaded.style.width = `${(p.getVideoLoadedFraction?.() || 0) * 100}%`;
@@ -194,6 +208,19 @@
     return seek;
   };
 
+  // SponsorBlock labels whole-video sponsorships beside YouTube's title, which retro layouts
+  // replace. Its label moves to our title, and back again on leaving.
+  const placeLabel = (title) => {
+    const label = document.querySelector('ytd-watch-metadata #categoryPillParent');
+    if (!title || !label?.firstChild) return;
+    title.querySelector('#categoryPillParent')?.remove();
+    title.prepend(label);
+  };
+  const returnLabel = () => {
+    const label = document.querySelector('.rw-watch-title #categoryPillParent');
+    if (label) document.querySelector('ytd-watch-metadata #title h1')?.prepend(label);
+  };
+
   // ---------------------------------------------------------------- Placement
   // Runs repeatedly: YouTube moves the sidebar under the player on narrow windows.
   const place = () => {
@@ -209,6 +236,7 @@
     // YouTube freezes the clock and progress line while it believes the controls are hidden.
     // Bars under the video never hide, so keep it believing they're in use.
     if (s.barBelow && !page.hasAttribute('fullscreen')) player()?.wakeUpControls?.();
+    if (RW.isRetro(s.ctx.layout)) placeLabel(top.querySelector('.rw-watch-title') || details.querySelector('.rw-watch-title'));
     const manager = document.querySelector('ytd-page-manager#page-manager');
     if (manager && !top.isConnected) manager.before(top);
     const below = page.querySelector('#below');
@@ -223,7 +251,23 @@
       else home.insertBefore(side, home.querySelector(':scope > ytd-comments'));
     }
   };
-  setInterval(() => { if (shown) { place(); stopNativeAutoplay(); RW.guardComments(shown.id, shown.ctx.year); } }, 250);
+  // The trailer from a channel's Home tab stays in the page, hidden, with controls of its own.
+  // SponsorBlock would add its buttons to those, so they're taken out while rewound.
+  const parked = [];
+  const parkTrailer = () => {
+    if (!document.documentElement.dataset.rwYear) {
+      for (const { node, marker } of parked.splice(0)) marker.replaceWith(node);
+      return;
+    }
+    const trailer = document.getElementById('c4-player');
+    if (trailer?.getPlayerState?.() === 1) trailer.pauseVideo();
+    for (const node of document.querySelectorAll('#c4-player > :is(.ytp-chrome-bottom, .ytp-tooltip)')) {
+      const marker = document.createComment('');
+      node.replaceWith(marker);
+      parked.push({ node, marker });
+    }
+  };
+  setInterval(() => { parkTrailer(); if (shown) { place(); stopNativeAutoplay(); RW.guardComments(shown.id, shown.ctx.year); } }, 250);
 
   RW.watchPage = {
     playNext,
@@ -260,6 +304,7 @@
     },
     hide() {
       clearEnd();
+      returnLabel();
       for (const node of Object.values(shown?.nodes || {})) node && node.remove();
       shown = null;
     },

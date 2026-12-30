@@ -120,7 +120,7 @@ html[data-rw-retro] :is(#rw-channel, #rw-top, .rw-side, .rw-details) { font-fami
 /* Watch page: fixed-width columns with the sidebar always on the right. */
 html[data-rw-retro][data-rw-page="watch"] ytd-watch-flexy { --ytd-watch-flexy-max-player-width: 640px; min-width: var(--rw-width); }
 html[data-rw-retro][data-rw-page="watch"] ytd-watch-flexy #columns {
-  display: flex !important; flex-direction: row !important; width: var(--rw-width) !important; min-width: 0 !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important;
+  display: flex !important; flex-direction: row !important; justify-content: flex-start !important; width: var(--rw-width) !important; min-width: 0 !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important;
 }
 html[data-rw-retro][data-rw-page="watch"] ytd-watch-flexy #primary.ytd-watch-flexy {
   flex: none !important; width: 640px !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
@@ -130,7 +130,7 @@ html[data-rw-retro][data-rw-page="watch"] ytd-watch-flexy #secondary.ytd-watch-f
 }
 html[data-rw-retro][data-rw-page="watch"] #columns.ytd-watch-flexy > :not(#primary, #secondary) { display: none !important; }
 html[data-rw-retro][data-rw-page="watch"] #secondary-inner { width: 100% !important; max-width: none !important; }
-html[data-rw-retro][data-rw-page="watch"] #secondary-inner > :not(.rw-side) { display: none !important; }
+html[data-rw-retro][data-rw-page="watch"] #secondary-inner > :not(.rw-side, #sponsorBlockPopupContainer) { display: none !important; }
 html[data-rw-retro][data-rw-page="watch"] #below { position: relative; display: block !important; min-width: 0 !important; }
 html[data-rw-retro][data-rw-page="watch"] #below ytd-watch-metadata {
   /* Invisible but still laid out, so popups opened by its buttons land nearby. */

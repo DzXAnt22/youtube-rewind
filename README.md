@@ -34,6 +34,7 @@ with that year's comments, in a design modelled on that year's YouTube.
 | 🏷️ **The right logo** | Six YouTube wordmarks, each shown in its own years. |
 | 💬 **Comments from that year** | Nothing written later, replies included. Everything is dated as if it were New Year's Eve. |
 | ⏭️ **Stays in the past** | The sidebar, autoplay, next button and end screen only offer that channel's videos from that year. |
+| 🛡️ **Works with SponsorBlock** | Its segments, buttons, notices and labels fit every player, from the silver bar on. |
 | 🌙 **Dark theme** | Supported from 2017 on. Older designs were only ever light. |
 
 ## 🚀 Install
@@ -135,7 +136,7 @@ There is no build step. The files in this repository are the extension.
 | `src/channel.js` | Channel page layouts |
 | `src/watch.js` | Watch page, sidebar, autoplay, end screen |
 | `src/main.js` | Decides what to show on each page |
-| `styles/` | `base.css`, `player.css`, `logos.css`, and one file per design |
+| `styles/` | `base.css`, `player.css`, `logos.css`, `sponsorblock.css`, and one file per design |
 | `logos/` | YouTube's wordmark from each period |
 | `docs/` | Images for this page |
 
