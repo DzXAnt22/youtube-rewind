@@ -1,0 +1,121 @@
+/* Player skins. YouTube's real player and controls, recoloured and rearranged:
+   flash   2005–2008  one-row silver bar under the video
+   grey    2009       light bar under the video, progress line on top
+   dark    2010–2014  black bar under the video, progress line on top
+   overlay 2015–2024  see-through bar over the video, square controls
+   native  2025 on    untouched */
+
+/* ---------- Suggestions inside the player come from us (.rw-end) ---------- */
+html[data-rw-page="watch"] #movie_player :is(.ytp-endscreen-content, .videowall-endscreen, .ytp-ce-element, .ytp-pause-overlay-container, .ytp-pause-overlay, .ytp-autonav-endscreen-countdown-overlay, .ytp-autonav-toggle, .ytp-fullscreen-grid, .ytp-suggestion-set, .ytp-fullscreen-grid-peeking) { display: none !important; }
+
+.rw-end { position: absolute; inset: 0 0 var(--rw-bar, 0px); z-index: 45; display: flex; flex-direction: column; gap: 12px; padding: 20px; overflow: hidden; background: rgba(0, 0, 0, .88); color: #fff; font: 13px/1.300 Arial, sans-serif; }
+.rw-end-head { display: flex; align-items: center; gap: 10px; flex: none; font-weight: bold; }
+.rw-end-head span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rw-end-head button { padding: 5px 12px; border: 1px solid #777; border-radius: 2px; background: #333; color: #fff; font: inherit; cursor: pointer; }
+.rw-end-grid { flex: 1; min-height: 0; display: grid; grid-template: 1fr 1fr / repeat(3, 1fr); gap: 8px; }
+.rw-end-item { position: relative; overflow: hidden; background: #111; }
+.rw-end-item img { width: 100%; height: 100%; object-fit: cover; opacity: .75; }
+.rw-end-item:hover img { opacity: 1; }
+.rw-end-item span { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 6px 5px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); }
+
+/* ---------- Every skin before 2025: drop the pills, blur and rounding ---------- */
+html[data-rw-page="watch"]:not([data-rw-player="native"]) :is(ytd-watch-flexy #player-container-outer, #player-container-inner, #player-container, #ytd-player, #movie_player, .html5-video-container, video) { border-radius: 0 !important; }
+html[data-rw-page="watch"]:not([data-rw-player="native"]) #movie_player .ytp-chrome-controls :is(.ytp-left-controls, .ytp-right-controls, .ytp-right-controls-left, .ytp-right-controls-right, .ytp-play-button, .ytp-next-button, .ytp-volume-area, .ytp-time-display, .ytp-time-wrapper, .ytp-chapter-container, .ytp-chapter-title, .ytp-button) { background: none !important; border-radius: 0 !important; backdrop-filter: none !important; box-shadow: none !important; }
+html[data-rw-page="watch"]:not([data-rw-player="native"]) #movie_player .ytp-chrome-controls .ytp-button::before { display: none !important; }
+html[data-rw-page="watch"]:not([data-rw-player="native"]) #movie_player :is(.ytp-popup, .ytp-tooltip-text) { border-radius: 2px !important; }
+
+/* ---------- Bars that sit under the video ---------- */
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] { --rw-bar: 32px; }
+html[data-rw-retro][data-rw-page="watch"] :is(ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer) { width: 640px !important; max-width: none !important; min-width: 0 !important; }
+html[data-rw-retro][data-rw-page="watch"] :is(ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-inner) { height: calc(360px + var(--rw-bar, 0px)) !important; padding: 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .html5-video-container { background: #000; height: calc(100% - var(--rw-bar)) !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .html5-video-container video { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: contain !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player :is(.ytp-gradient-bottom, .ytp-gradient-top, .ytp-chrome-top) { display: none !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-bottom {
+  /* YouTube turns pointer positions into times using its own bar width, so its inline left and
+     width must stay. The bar's background is painted out to the player's edges instead. */
+  bottom: 0 !important; height: var(--rw-bar) !important; margin: 0 !important; padding: 0 !important; opacity: 1 !important; text-shadow: none; border-radius: 0 !important; isolation: isolate; overflow: visible !important;
+}
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-bottom::before { content: ""; position: absolute; z-index: -1; inset: 0 -60px; background: var(--rw-bar-bg); }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player:not(.ytp-fullscreen) .ytp-chrome-bottom::after { content: ""; position: absolute; z-index: -1; top: 0; left: -60px; right: -60px; height: 6px; background: var(--rw-track); }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-button { align-items: center; justify-content: center; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player.ytp-autohide { cursor: default; }
+
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-progress-bar-container { bottom: auto !important; top: 0 !important; height: 6px !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player :is(.ytp-progress-bar, .ytp-chapters-container, .ytp-chapter-hover-container, .ytp-progress-bar-padding) { height: 6px !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-progress-list { height: 6px !important; border-radius: 0 !important; transform: none !important; background: var(--rw-track) !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player :is(.ytp-play-progress, .ytp-load-progress, .ytp-hover-progress) { border-radius: 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-scrubber-container { bottom: auto !important; top: -4px !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-scrubber-button { width: 14px !important; height: 14px !important; border-radius: 50% !important; transform: none !important; background: #fff !important; border: 4px solid #c00; box-sizing: border-box; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls { position: absolute !important; left: -8px; right: -8px; bottom: 0; height: 26px !important; display: flex !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls :is(.ytp-left-controls, .ytp-right-controls, .ytp-right-controls-left, .ytp-right-controls-right) { height: 26px !important; margin: 0 !important; padding: 0 !important; align-items: center; display: flex !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-left-controls { flex: 1 !important; min-width: 0; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-button:not(.ytp-chapter-title, .ytp-live-badge) { width: 30px !important; min-width: 0 !important; height: 26px !important; margin: 0 !important; padding: 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls :is(.ytp-play-button, .ytp-next-button, .ytp-settings-button, .ytp-size-button, .ytp-fullscreen-button, .ytp-volume-icon, .ytp-subtitles-button, .ytp-remote-button) svg { display: block; width: 18px !important; height: 18px !important; margin: 4px 6px !important; padding: 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls :is(.ytp-prev-button, .ytp-remote-button, .ytp-pip-button, .ytp-expand-right-bottom-section-button, .ytp-chapter-container) { display: none !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-subtitles-button-icon { height: 26px !important; padding: 0 !important; margin: 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-subtitles-button::after { bottom: 2px !important; height: 2px !important; width: 14px !important; left: 8px !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-volume-area { height: 26px !important; margin: 0 !important; padding: 0 !important; display: flex !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player :is(.ytp-mute-button, .ytp-volume-icon) { display: flex !important; width: 30px !important; height: 26px !important; margin: 0 !important; padding: 0 !important; align-items: center; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-volume-panel { width: 52px !important; height: 26px !important; margin: 0 4px 0 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-volume-slider { width: 52px !important; height: 26px !important; min-height: 0 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-volume-slider-handle { top: 50% !important; bottom: auto !important; margin-top: -6px !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-time-display { height: 26px !important; width: auto !important; padding: 0 8px !important; margin: 0 !important; font: 11px/26px Arial, sans-serif !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-time-wrapper { height: 26px !important; padding: 0 !important; line-height: 26px !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player :is(.ytp-settings-menu, .ytp-panel-menu) { max-width: none; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .ytp-settings-menu { bottom: calc(var(--rw-bar) + 4px) !important; right: 6px !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player .caption-window.ytp-caption-window-bottom { margin-bottom: calc(var(--rw-bar) + 4px) !important; }
+
+/* Light bars */
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-chrome-bottom { --rw-bar-bg: linear-gradient(#fdfdfd, #d4d4d4); --rw-track: #bbb; background: none !important; color: #444 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls svg, html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls svg :is(path, use) { fill: #555 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls svg path[stroke] { stroke: #555; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-button:hover svg path { fill: #c00 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-time-display, html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-time-display * { color: #444 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-load-progress { background: #e3a7a7 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-play-progress { background: #c00 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-volume-slider-handle { background: #888 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-volume-slider-handle::before { background: #c00 !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-volume-slider-handle::after { background: #aaa !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"])[data-rw-page="watch"] #movie_player .ytp-subtitles-button::after { background: #c00 !important; }
+
+/* Flash era: play, progress, time and volume in a single row. Uses the slider built in watch.js. */
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-bottom::after, html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-progress-bar-container { display: none !important; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-bottom::before { border-top: 1px solid #b5b5b5; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-controls { height: 31px !important; align-items: center; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-button.ytp-play-button { width: 36px !important; border-right: 1px solid #b5b5b5 !important; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-play-button svg { margin-left: 8px !important; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player :is(.ytp-next-button, .ytp-size-button) { display: none !important; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-time-display { order: 2; }
+html[data-rw-player="flash"][data-rw-page="watch"] #movie_player .ytp-volume-area { order: 3; }
+.rw-seek { position: relative; order: 1; flex: 1; min-width: 60px; height: 26px; margin: 0 10px; cursor: pointer; touch-action: none; }
+.rw-seek::before, .rw-seek i { content: ""; position: absolute; top: 9px; left: 0; height: 8px; box-sizing: border-box; }
+.rw-seek::before { right: 0; border: 1px solid #999; background: #ddd; }
+.rw-seek i { width: 0; background: #e3a7a7; }
+.rw-seek i + i { background: #c00; }
+.rw-seek b { position: absolute; top: 4px; width: 9px; height: 18px; margin-left: -4px; box-sizing: border-box; border: 1px solid #777; border-radius: 2px; background: linear-gradient(#fff, #bbb); }
+.ad-showing .rw-seek { visibility: hidden; }
+
+/* Dark bar */
+html[data-rw-player="dark"][data-rw-page="watch"] #movie_player .ytp-chrome-bottom { --rw-bar-bg: linear-gradient(#2b2b2b, #111); --rw-track: #555; background: none !important; color: #ccc !important; }
+html[data-rw-player="dark"][data-rw-page="watch"] #movie_player .ytp-chrome-controls svg { opacity: .8; }
+html[data-rw-player="dark"][data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-button:hover svg { opacity: 1; }
+html[data-rw-player="dark"][data-rw-page="watch"] #movie_player .ytp-play-progress { background: #b00 !important; }
+html[data-rw-player="dark"][data-rw-page="watch"] #movie_player .ytp-load-progress { background: #777 !important; }
+
+/* Fullscreen: the bar lies over the picture and hides with the pointer, as Flash did */
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player.ytp-fullscreen .html5-video-container { height: 100% !important; }
+html:is([data-rw-player="flash"], [data-rw-player="grey"], [data-rw-player="dark"])[data-rw-page="watch"] #movie_player.ytp-fullscreen.ytp-autohide .ytp-chrome-bottom { opacity: 0 !important; }
+
+/* Overlay: plain icons on a soft gradient */
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chrome-bottom { height: 43px !important; padding-top: 3px !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-progress-bar-container { bottom: 41px !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-progress-list { border-radius: 0 !important; background: rgba(255, 255, 255, .2); }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-play-progress { background: #f00 !important; border-radius: 0 !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-scrubber-button { background: #f00 !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chrome-controls, html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chrome-controls :is(.ytp-left-controls, .ytp-right-controls, .ytp-right-controls-left, .ytp-right-controls-right) { height: 40px !important; margin: 0 !important; padding: 0 !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-chrome-controls .ytp-button:not(.ytp-chapter-title, .ytp-live-badge) { height: 40px !important; width: 40px !important; margin: 0 !important; padding: 0 !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-volume-area { height: 40px !important; margin: 0 !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-time-display { height: 40px !important; padding: 0 5px !important; line-height: 40px !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-time-wrapper { padding: 0 !important; }
+html[data-rw-player="overlay"][data-rw-page="watch"] #movie_player .ytp-gradient-bottom { display: block !important; height: 98px !important; padding: 0 !important; background: linear-gradient(transparent, rgba(0, 0, 0, .6)) !important; }

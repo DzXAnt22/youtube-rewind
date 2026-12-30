@@ -1,0 +1,20 @@
+/* The wordmark YouTube used in each year. Where two overlap, a year gets the one introduced that year.
+   Files live in logos/; the manifest makes them loadable from youtube.com. */
+html[data-rw-page] { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2005.svg"); }
+html:is([data-rw-year="2011"], [data-rw-year="2012"]) { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2011.svg"); }
+html:is([data-rw-year="2013"], [data-rw-year="2014"]) { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2013.svg"); }
+html:is([data-rw-year="2015"], [data-rw-year="2016"]) { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2015.svg"); }
+html:is([data-rw-era="2017"], [data-rw-year="2022"], [data-rw-year="2023"]) { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2017.svg"); }
+html:is([data-rw-era="2017"], [data-rw-year="2022"], [data-rw-year="2023"])[dark] { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2017-dark.svg"); }
+html[data-rw-era="2022"]:not([data-rw-year="2022"], [data-rw-year="2023"]) { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2024.svg"); }
+html[data-rw-era="2022"][dark]:not([data-rw-year="2022"], [data-rw-year="2023"]) { --rw-logo: url("chrome-extension://__MSG_@@extension_id__/logos/2024-dark.svg"); }
+
+/* Rewind's own header, 2005–2016. */
+.rw-logo { flex: none; width: 120px; height: 48px; background: var(--rw-logo) left center / contain no-repeat; }
+[data-rw-era="2009"] .rw-logo { width: 100px; height: 40px; }
+[data-rw-era="2012"] .rw-logo { width: 85px; height: 34px; }
+[data-rw-era="2013"] .rw-logo { width: 77px; height: 32px; }
+
+/* YouTube's own header, 2017 on: paint over its logo (or holiday doodle) in the same spot. */
+html[data-rw-page]:not([data-rw-retro]) ytd-topbar-logo-renderer a#logo { min-width: 123px; min-height: 56px; background: var(--rw-logo) 16px center / auto 20px no-repeat; }
+html[data-rw-page]:not([data-rw-retro]) ytd-topbar-logo-renderer a#logo > * { visibility: hidden !important; }

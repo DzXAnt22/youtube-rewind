@@ -1,0 +1,75 @@
+/* 2009–2011: flat white watch page, grey "player" channel pages. */
+html[data-rw-era="2009"] { --rw-width: 960px; --rw-link: #03c; }
+html[data-rw-era="2009"] :is(#rw-channel, #rw-top, .rw-side, .rw-details) a:not(.rw-logo) { color: #03c; }
+html[data-rw-era="2009"] :is(#rw-channel, #rw-top, .rw-side, .rw-details) a:hover { text-decoration: underline; }
+
+[data-rw-era="2009"] .rw-mast { padding: 10px 0; background: #fff; border-bottom: 1px solid #ccc; }
+[data-rw-era="2009"] .rw-mast-inner { display: flex; align-items: center; gap: 14px; }
+[data-rw-era="2009"] .rw-slogan { display: none; }
+[data-rw-era="2009"] .rw-search { display: flex; }
+[data-rw-era="2009"] .rw-search input { width: 300px; height: 26px; padding: 0 6px; border: 1px solid #aaa; box-shadow: inset 0 1px 2px #ddd; font-size: 14px; }
+[data-rw-era="2009"] .rw-search svg { display: none; }
+[data-rw-era="2009"] .rw-search button { height: 26px; padding: 0 12px; border: 1px solid #aaa; border-left: 0; border-radius: 0 3px 3px 0; background: linear-gradient(#fff, #e4e4e4); font-size: 12px; font-weight: bold; color: #333; }
+[data-rw-era="2009"] .rw-nav { display: flex; gap: 12px; font-size: 13px; }
+[data-rw-era="2009"] .rw-user { display: flex; gap: 12px; margin-left: auto; font-size: 13px; }
+[data-rw-era="2009"] .rw-user a + a { padding-left: 12px; border-left: 1px solid #ccc; }
+[data-rw-era="2009"] .rw-mast .rw-nav a:first-child { display: none; }
+
+html[data-rw-era="2009"][data-rw-page="channel"] { --rw-page-bg: #ccc; }
+[data-rw-era="2009"] #rw-channel .rw-page { width: 980px; margin: 14px auto 40px; padding: 10px; border-radius: 8px; background: #999; }
+[data-rw-era="2009"] .rw-channel-bar { display: flex; align-items: center; gap: 10px; padding: 0 2px 10px; }
+[data-rw-era="2009"] .rw-channel-bar .rw-avatar { width: 36px; height: 36px; border: 1px solid #666; background: #fff; }
+html[data-rw-era="2009"] #rw-channel h1.rw-channel-title { font-size: 20px; font-weight: bold; color: #fff; text-shadow: 0 1px 1px #555; }
+[data-rw-era="2009"] .rw-subscribe { height: 26px; padding: 0 14px; border: 1px solid #c8a208; border-radius: 4px; background: linear-gradient(#fff3a6, #ffd325); font-size: 13px; font-weight: bold; color: #333; }
+[data-rw-era="2009"] .rw-subscribe[data-on] { border-color: #aaa; background: linear-gradient(#fff, #ddd); }
+[data-rw-era="2009"] .rw-stage { display: grid; grid-template-columns: 640px 1fr; height: 446px; background: #eee; }
+[data-rw-era="2009"] .rw-featured-thumb { width: 640px; height: 385px; }
+[data-rw-era="2009"] .rw-featured-info { padding: 9px 12px; }
+[data-rw-era="2009"] .rw-featured .rw-title { -webkit-line-clamp: 1; margin-bottom: 3px; font-size: 16px; font-weight: bold; }
+[data-rw-era="2009"] .rw-playlist { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid #bbb; }
+[data-rw-era="2009"] .rw-playlist-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; font-weight: bold; font-size: 13px; border-bottom: 1px solid #ccc; }
+[data-rw-era="2009"] .rw-sort { font-size: 11px; }
+[data-rw-era="2009"] .rw-playlist .rw-videos { flex: 1; min-height: 0; overflow-y: auto; }
+[data-rw-era="2009"] .rw-playlist .rw-card { display: flex; gap: 8px; padding: 7px 10px; border-bottom: 1px solid #ddd; }
+[data-rw-era="2009"] .rw-playlist .rw-card:hover { background: #fff; }
+[data-rw-era="2009"] .rw-playlist .rw-thumb { width: 100px; height: 56px; flex: none; }
+[data-rw-era="2009"] .rw-playlist .rw-by { display: none; }
+[data-rw-era="2009"] .rw-card .rw-title { font-weight: bold; }
+[data-rw-era="2009"] .rw-stats { margin-top: 3px; font-size: 11px; color: #666; }
+[data-rw-era="2009"] .rw-stats span { display: block; }
+[data-rw-era="2009"] .rw-pager { padding: 10px 4px; }
+[data-rw-era="2009"] .rw-pager > button { margin: 1px; padding: 2px 6px; border: 1px solid #bbb; border-radius: 2px; background: #fff; color: #03c; font-size: 11px; }
+[data-rw-era="2009"] .rw-pager > button[aria-current] { background: #999; border-color: #999; color: #fff; }
+[data-rw-era="2009"] .rw-cols { display: grid; grid-template-columns: 300px 1fr; gap: 10px; align-items: start; margin-top: 10px; }
+[data-rw-era="2009"] .rw-box { padding: 10px 12px; background: #eee; }
+html[data-rw-era="2009"] #rw-channel .rw-box-head h2 { padding-bottom: 6px; font-size: 16px; font-weight: bold; color: #333; }
+[data-rw-era="2009"] .rw-facts div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid #ccc; }
+[data-rw-era="2009"] .rw-facts dt { font-weight: bold; }
+[data-rw-era="2009"] .rw-facts dd { text-align: right; overflow-wrap: anywhere; }
+[data-rw-era="2009"] :is(.rw-button, .rw-share, .rw-like, .rw-dislike) { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid #bbb; border-radius: 3px; background: linear-gradient(#fff, #e8e8e8); font-size: 12px; color: #333; }
+
+/* Watch */
+html[data-rw-era="2009"] #rw-top h1.rw-title-above { width: 960px; margin: 14px auto 8px; font-size: 20px; font-weight: bold; color: #333; }
+html[data-rw-era="2009"] .rw-details h1.rw-watch-title { display: none; }
+[data-rw-era="2009"] .rw-details { display: grid; grid-template-columns: 1fr auto; padding-top: 10px; }
+[data-rw-era="2009"] .rw-owner { order: 1; grid-column: 1; display: flex; align-items: center; gap: 10px; }
+[data-rw-era="2009"] .rw-owner-avatar { display: none; }
+[data-rw-era="2009"] .rw-owner-name { font-size: 13px; font-weight: bold; }
+[data-rw-era="2009"] .rw-owner-count { margin-left: 8px; color: #666; }
+[data-rw-era="2009"] .rw-numbers { order: 2; text-align: right; }
+[data-rw-era="2009"] .rw-viewcount b { font-size: 18px; }
+[data-rw-era="2009"] .rw-likes { margin-top: 3px; color: #666; }
+[data-rw-era="2009"] .rw-likes i { display: block; height: 3px; margin-bottom: 3px; background: #3b8a00; }
+[data-rw-era="2009"] .rw-actions { order: 3; grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 10px 0; border-bottom: 1px solid #ccc; }
+[data-rw-era="2009"] .rw-dislike span { display: none; }
+[data-rw-era="2009"] :is(.rw-like, .rw-dislike) svg { width: 14px; height: 14px; fill: #666; }
+[data-rw-era="2009"] .rw-description { order: 4; grid-column: 1 / -1; padding: 10px 0; }
+[data-rw-era="2009"] .rw-published { margin-bottom: 6px; }
+[data-rw-era="2009"] .rw-desc-more { margin-top: 6px; padding: 0; border: 0; background: none; color: #03c; font-size: 12px; }
+[data-rw-era="2009"] .rw-side-head { padding-bottom: 8px; }
+html[data-rw-era="2009"] .rw-side-head h2 { font-size: 15px; font-weight: bold; }
+[data-rw-era="2009"] .rw-side-year { font-size: 13px; color: #666; }
+[data-rw-era="2009"] .rw-side .rw-card { display: flex; gap: 8px; padding: 5px 0; }
+[data-rw-era="2009"] .rw-side .rw-thumb { width: 120px; height: 68px; flex: none; }
+[data-rw-era="2009"] .rw-side .rw-by { margin-top: 2px; font-size: 11px; color: #666; }
+[data-rw-era="2009"] .rw-side-more { width: 100%; justify-content: center; margin-top: 8px; }

@@ -1,0 +1,73 @@
+/* 2017–2021 (Material) and 2022 on. These sit under YouTube's real header and follow its
+   light or dark theme. 2022+ only differs by its rounded shapes. */
+html:is([data-rw-era="2017"], [data-rw-era="2022"]) {
+  --rw-text: var(--rwc-text); --rw-dim: var(--rwc-dim);
+  --rw-soft: var(--rwc-soft); --rw-line: var(--rwc-line);
+}
+:is([data-rw-era="2017"], [data-rw-era="2022"]) :is(#rw-channel, #rw-top, .rw-side) { font-family: "Roboto", Arial, sans-serif; font-size: 14px; line-height: 20px; color: var(--rw-text); }
+html:is([data-rw-era="2017"], [data-rw-era="2022"]) :is(#rw-channel, .rw-side) a { color: inherit; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-yearbar { min-height: 40px; font: 400 14px/20px "Roboto", Arial, sans-serif; color: var(--rw-text); background: var(--rw-soft); border-bottom: 1px solid var(--rw-line); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) :is(.rw-year-select, .rw-sort) { height: 28px; padding: 0 6px; border: 1px solid var(--rw-line); border-radius: 2px; background: var(--rwc-bg); font: 500 14px "Roboto", Arial, sans-serif; color: var(--rw-text); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-exit { color: var(--rwc-link); text-decoration: none; font-weight: 500; }
+
+:is([data-rw-era="2017"], [data-rw-era="2022"]) :is(.rw-channel-bar, .rw-tabs, .rw-uploads, .rw-about-panel) { max-width: 1284px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-page { width: auto; padding-bottom: 48px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-banner { height: 16.100vw; max-height: 210px; background: var(--rw-soft) center / cover; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-channel-bar { display: flex; align-items: center; gap: 24px; padding-top: 16px; padding-bottom: 4px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-avatar { width: 80px; height: 80px; border-radius: 50%; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-channel-name { flex: 1; min-width: 0; }
+html:is([data-rw-era="2017"], [data-rw-era="2022"]) #rw-channel h1.rw-channel-title { font-size: 24px; line-height: 30px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) :is(.rw-channel-name span, .rw-count) { color: var(--rw-dim); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-tabs { display: flex; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-tabs button { height: 48px; padding: 0 32px; border: 0; border-bottom: 2px solid transparent; background: none; font-size: 14px; font-weight: 500; color: var(--rw-dim); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-tabs button[aria-current] { border-color: currentColor; color: var(--rw-text); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-header { border-bottom: 1px solid var(--rw-line); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-list-head { display: flex; align-items: center; gap: 16px; padding: 20px 0; }
+html:is([data-rw-era="2017"], [data-rw-era="2022"]) #rw-channel h2 { font-size: 16px; font-weight: 500; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-sort { margin-left: auto; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-about-panel { padding-top: 24px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-about-panel p { margin: 12px 0 !important; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) #rw-channel .rw-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px 4px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) #rw-channel .rw-thumb { aspect-ratio: 16 / 9; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) #rw-channel .rw-info { padding: 8px 24px 0 0; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-card .rw-title { font-size: 14px; line-height: 20px; font-weight: 500; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) :is(.rw-by, .rw-stats) { font-size: 13px; line-height: 18px; color: var(--rw-dim); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) :is(#rw-channel .rw-by, .rw-by span) { display: none; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-views:not(:empty) + .rw-date:not(:empty)::before { content: " • "; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-length { right: 4px; bottom: 4px; padding: 1px 4px; border-radius: 2px; font: 500 12px/14px "Roboto", Arial, sans-serif; background: rgba(0, 0, 0, .8); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-message { font-family: inherit; color: var(--rw-dim); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-button { height: 36px; padding: 0 16px; border: 0; border-radius: 2px; background: var(--rw-soft); font-size: 14px; font-weight: 500; color: var(--rw-text); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-pager { padding-top: 32px; }
+[data-rw-era="2017"] :is(.rw-subscribe, .rw-tabs button, .rw-exit) { text-transform: uppercase; letter-spacing: .5px; }
+[data-rw-era="2017"] .rw-subscribe { height: 37px; padding: 0 16px; border: 0; border-radius: 2px; background: #c00; font-size: 14px; font-weight: 500; color: #fff; }
+[data-rw-era="2017"] .rw-subscribe[data-on] { background: var(--rw-soft); color: var(--rw-dim); }
+
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-side { margin-bottom: 24px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-side-head { padding-bottom: 12px; }
+html:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-side-head h2 { font-size: 16px; font-weight: 400; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-side-year { font-size: 16px; color: var(--rw-dim); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-autoplay { font-size: 13px; color: var(--rw-dim); }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-side .rw-card { display: flex; gap: 8px; margin-bottom: 8px; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-side .rw-thumb { width: 168px; height: 94px; flex: none; }
+:is([data-rw-era="2017"], [data-rw-era="2022"]) .rw-side-more { width: 100%; }
+
+/* Material watch page: square corners, flat text buttons, red Subscribe */
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata :is(#description, ytd-thumbnail, #thumbnail) { border-radius: 0 !important; }
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata #description { margin-top: 12px; padding-top: 8px; background: none !important; border-top: 1px solid var(--rw-line); }
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata h1.ytd-watch-metadata { font-size: 18px !important; line-height: 24px !important; font-weight: 400 !important; }
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata #actions button { background: none !important; border-radius: 2px !important; text-transform: uppercase; font-size: 13px; }
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata #actions button::after { display: none !important; }
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata #subscribe-button button { border-radius: 2px !important; text-transform: uppercase; }
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata #subscribe-button button.ytSpecButtonShapeNextFilled { background: #c00 !important; color: #fff !important; }
+html[data-rw-era="2017"][data-rw-page="watch"] ytd-watch-metadata :is(yt-light-shape, .contribYtLightShapeHost) { display: none !important; }
+html[data-rw-era="2017"] ytd-masthead :is(.ytSearchboxComponentInputBox, .ytSearchboxComponentSearchButton) { border-radius: 2px !important; }
+
+.rw-published-line { margin-bottom: 4px; font: 500 14px/20px "Roboto", Arial, sans-serif; color: var(--rwc-text); }
+html[data-rw-page="watch"]:not([data-rw-retro]) ytd-watch-metadata ytd-watch-info-text { display: none !important; }
+
+/* 2022 on */
+[data-rw-era="2022"] :is(.rw-thumb, .rw-banner, .rw-yearbar .rw-year-select, .rw-sort) { border-radius: 8px; }
+[data-rw-era="2022"] .rw-length { border-radius: 4px; }
+[data-rw-era="2022"] .rw-button { border-radius: 18px; }
+[data-rw-era="2022"] .rw-subscribe { height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: var(--rw-text); font-size: 14px; font-weight: 500; color: var(--rwc-bg); }
+[data-rw-era="2022"] .rw-subscribe[data-on] { background: var(--rw-soft); color: var(--rw-text); }
